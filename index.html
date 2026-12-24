@@ -1,3 +1,11 @@
-<!doctype html><html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>נשימות</title>
-<script>location.href="brave://open-url?url="+encodeURIComponent("https://youtu.be/tybOi4hjZFQ");</script></head>
-<body style="font:20px sans-serif;text-align:center;padding-top:30vh"><a href="brave://open-url?url=https%3A%2F%2Fyoutu.be%2FtybOi4hjZFQ">🌬️ פתח ב-Brave</a></body></html>
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>נשימות</title></head>
+<body style="font:20px sans-serif;text-align:center;padding-top:30vh"><a id="go" href="https://www.youtube.com/watch?v=tybOi4hjZFQ">🌬️ פתח ב-Brave</a>
+<script>
+// Opens the breathing video in Brave: an intent link on Android (Fold), brave:// on the iPhone.
+var watch = "www.youtube.com/watch?v=tybOi4hjZFQ", ua = navigator.userAgent;
+var url = /Android/.test(ua) ? "intent://" + watch + "#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=" + encodeURIComponent("https://" + watch) + ";end"
+  : /iPhone|iPad|iPod/.test(ua) ? "brave://open-url?url=" + encodeURIComponent("https://" + watch)
+  : "https://" + watch;
+document.getElementById("go").href = url;
+location.href = url;
+</script></body></html>
